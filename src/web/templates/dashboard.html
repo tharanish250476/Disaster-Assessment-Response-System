@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adyar River Basin Flood Assessment &amp; Response (Offline)</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body data-local-token="{{ local_token }}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header role="banner">
+    <div class="header-row">
+      <div>
+        <h1>Adyar River Basin Flood Assessment &amp; Response — Chennai (EPSG:32644)</h1>
+        <p class="subtitle">அடையாறு ஆற்றுப் படுகை வெள்ள மதிப்பீடு | 10 km × 10 km Offline-First | NavIC (GI) Exclusive</p>
+      </div>
+      <div class="status-pill" aria-label="System Mode">OFFLINE MODE • ZERO EXTERNAL CDNs</div>
+    </div>
+  </header>
+
+  <nav aria-label="Primary Controls">
+    <button id="zoom-in-btn" type="button">Zoom In (+)</button>
+    <button id="zoom-out-btn" type="button">Zoom Out (-)</button>
+    <button id="reset-view-btn" type="button">Reset 10×10 km View (Esc)</button>
+    <label><input type="checkbox" data-layer-toggle="river" checked /> Adyar River</label>
+    <label><input type="checkbox" data-layer-toggle="roads" checked /> Roads (NetworkX)</label>
+    <label><input type="checkbox" data-layer-toggle="buildings" checked /> Buildings</label>
+    <label><input type="checkbox" data-layer-toggle="facilities" checked /> Facilities (TO VERIFY)</label>
+    <label><input type="checkbox" data-layer-toggle="hist2015" /> Historical 2015 (Ref Only)</label>
+    <label><input type="checkbox" data-layer-toggle="hist2023" /> Historical 2023 Michaung (Ref Only)</label>
+  </nav>
+
+  <main id="main-content" class="layout" role="main">
+    <section class="panel" aria-labelledby="map-heading">
+      <h2 id="map-heading">Offline Regional GIS Map (10 km × 10 km, EPSG:32644)</h2>
+      <div id="map-live-status" class="sr-only" aria-live="polite">Initializing offline map...</div>
+      <canvas id="adyar-map-canvas" width="820" height="480" tabindex="0"
+              role="img" aria-label="Interactive offline map of the Adyar River Basin 10 km by 10 km study area"></canvas>
+      <p id="screen-reader-summary" class="muted-note">
+        Study area: Nandambakkam, Guindy, Jafferkhanpet, Saidapet, Kotturpuram, Velachery, and Adyar estuary.
+        Outside 10×10 km boundary: Mudichur (~12.5 km SW), Tambaram (~8.5 km SW), Manapakkam (~1.1 km W), Chembarambakkam (~13.4 km W).
+      </p>
+    </section>
+
+    <aside class="sidebar" aria-label="Assessment and Response Controls">
+      <section class="panel" aria-labelledby="sim-heading">
+        <h2 id="sim-heading">1. Flood Assessment &amp; Triage</h2>
+        <div class="btn-row">
+          <button id="run-sim-btn" type="button">Run Adyar Flood Simulation (E2E)</button>
+        </div>
+        <form id="upload-form" class="upload-box">
+          <label for="image-input">Analyze Flood Image (PNG/JPEG/TIFF):</label>
+          <input id="image-input" name="image" type="file" accept=".png,.jpg,.jpeg,.tif,.tiff" />
+          <button type="submit">Analyze Uploaded Frame</button>
+        </form>
+        <div id="assessment-output" class="output-box" aria-live="polite">
+          Click <strong>Run Adyar Flood Simulation</strong> or upload an image to assess floodwater coverage.
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="navic-heading">
+        <h2 id="navic-heading">2. NavIC (GI) &amp; Georeferencing</h2>
+        <div id="navic-output" class="output-box">
+          NavIC GI-only parser ready (GP/GL/GA/GB/GN rejected). Target refined error ≤ 10 m.
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="triage-heading">
+        <h2 id="triage-heading">3. Severity Legend &amp; Exports</h2>
+        <ul class="legend-list">
+          <li><span class="badge badge-critical">[!!! CRITICAL]</span> Water fraction ≥ 45%</li>
+          <li><span class="badge badge-high">[!! HIGH]</span> Water fraction 25%–44%</li>
+          <li><span class="badge badge-moderate">[! MODERATE]</span> Water fraction 8%–24%</li>
+          <li><span class="badge badge-low">[OK LOW]</span> Water fraction &lt; 8%</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn-link" href="/api/export/geojson" download="adyar_e2e.geojson">Download GeoJSON</a>
+          <a class="btn-link" href="/api/export/csv" download="adyar_e2e.csv">Download CSV</a>
+        </div>
+        <p class="muted-note">C4: All coordinates, capacities &amp; historical extents carry MEASURED / SIMULATED / ESTIMATED and <strong>TO VERIFY</strong> tags.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer role="contentinfo">
+    <p>Map Data Attribution: © OpenStreetMap contributors (ODbL 1.0) — Cached Offline Extract | Zero External Network Requests</p>
+  </footer>
+
+  <script src="/static/js/offline_map.js"></script>
+</body>
+</html>
