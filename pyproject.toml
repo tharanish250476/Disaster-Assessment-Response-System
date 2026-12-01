@@ -1,0 +1,20 @@
+[project]
+name = "adyar-flood-response"
+version = "0.1.0"
+description = "Adyar River Basin (Chennai) Offline-First NavIC Flood Assessment & Response System"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "networkx>=3.2",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

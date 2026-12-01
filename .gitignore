@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+
+# Generated offline datasets & runtime exports (reproducible via scripts/prepare_regional_data.py)
+data/processed/
+data/exports/
